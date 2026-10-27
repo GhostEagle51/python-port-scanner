@@ -1,0 +1,37 @@
+import socket 
+
+target = input("Enter the target IP address: ") 
+
+while True: 
+ try:
+    start_port = int(input("Enter the Start port number to scan: "))
+    end_port = int(input("Enter the End port number to scan: "))
+
+    if start_port < 1 or end_port > 65535:
+        print("Invalid port range. Please enter ports between 1 and 65535.")
+
+        continue
+    elif start_port > end_port:
+        print("Invalid port range. Please enter a valid port range.")
+
+        continue
+
+    break  
+ except ValueError:
+    print("Invalid input. Please enter valid port numbers.")     
+
+
+for port in range(start_port, end_port + 1):
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.settimeout(1)
+    result = sock.connect_ex((target, port))
+    if result == 0:
+     print( f"Port {port} is open")
+    else:
+     print( f"Port {port} is closed")
+
+    sock.close() 
+
+  
+
+
