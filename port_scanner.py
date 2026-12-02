@@ -37,7 +37,13 @@ for port in range(start_port, end_port + 1):
     result = sock.connect_ex((target, port))
     
     if result == 0:
-     print( f"Port {port} is open")
+       try:
+         service = socket.getservbyport(port,"tcp")
+        
+       except OSError:
+            service = "Unknown"
+       print(f"Port {port} is open - Service: {service}") 
+          
     elif result in (errno.ECONNREFUSED, 10061):
        print(f"Port {port} is closed")
     elif result in (errno.ETIMEDOUT, 10060):
