@@ -1,5 +1,7 @@
 import socket 
 import ipaddress
+import errno
+
 
 while True:
    try:
@@ -31,12 +33,17 @@ while True:
 
 for port in range(start_port, end_port + 1):
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    sock.settimeout(1)
+    sock.settimeout(3)
     result = sock.connect_ex((target, port))
+    
     if result == 0:
      print( f"Port {port} is open")
+    elif result in (errno.ECONNREFUSED, 10061):
+       print(f"Port {port} is closed")
+    elif result in (errno.ETIMEDOUT, 10060):
+       print(f"Port {port} timed out")
     else:
-     print( f"Port {port} is closed")
+       print(f"Port {port} - Unknown error occurred: {result}")   
 
     sock.close() 
 
