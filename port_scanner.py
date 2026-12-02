@@ -1,6 +1,14 @@
 import socket 
+import ipaddress
 
-target = input("Enter the target IP address: ") 
+while True:
+   try:
+     target = input("Enter the target IP address: ") 
+     ipaddress.IPv4Address(target)
+     break
+
+   except ValueError:
+        print("Invalid IP address. Please enter a valid IP address.")
 
 while True: 
  try:
