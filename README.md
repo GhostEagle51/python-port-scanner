@@ -78,7 +78,7 @@ The current implementation supports IPv4 and scans ports sequentially.
 - [x] Error handling
 - [x] Port status detection
 - [x] Service name lookup
-- [ ] Scan duration measurement
+- [x] Scan duration measurement
 - [ ] Scan summary
 - [ ] Function-based code structure
 - [ ] Multithreaded scanning

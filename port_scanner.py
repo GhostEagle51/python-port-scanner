@@ -1,6 +1,7 @@
 import socket 
 import ipaddress
 import errno
+import time
 
 
 while True:
@@ -30,7 +31,7 @@ while True:
  except ValueError:
     print("Invalid input. Please enter valid port numbers.")     
 
-
+start_time = time.perf_counter()
 for port in range(start_port, end_port + 1):
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     sock.settimeout(3)
@@ -52,6 +53,10 @@ for port in range(start_port, end_port + 1):
        print(f"Port {port} - Unknown error occurred: {result}")   
 
     sock.close() 
+
+end_time = time.perf_counter()
+total_time = end_time - start_time
+print(f"Scanning completed in {total_time:.2f} seconds.")
 
   
 
