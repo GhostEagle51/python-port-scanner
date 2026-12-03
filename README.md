@@ -17,6 +17,7 @@ Currently under active development.
 - Service name lookup for open ports
 - Configurable connection timeout in the source code
 - No external dependencies
+- Detailed scan summary with port statistics
 
 ## Technologies
 
@@ -79,7 +80,7 @@ The current implementation supports IPv4 and scans ports sequentially.
 - [x] Port status detection
 - [x] Service name lookup
 - [x] Scan duration measurement
-- [ ] Scan summary
+- [x] Scan summary
 - [ ] Function-based code structure
 - [ ] Multithreaded scanning
 - [ ] Report export
