@@ -18,6 +18,7 @@ Currently under active development.
 - Configurable connection timeout in the source code
 - No external dependencies
 - Detailed scan summary with port statistics
+- Modular and reusable function-based architecture
 
 ## Technologies
 
@@ -81,7 +82,7 @@ The current implementation supports IPv4 and scans ports sequentially.
 - [x] Service name lookup
 - [x] Scan duration measurement
 - [x] Scan summary
-- [ ] Function-based code structure
+- [x] Function-based code structure
 - [ ] Multithreaded scanning
 - [ ] Report export
 - [ ] Banner grabbing
