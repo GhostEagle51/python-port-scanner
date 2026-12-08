@@ -45,11 +45,10 @@ def get_service_name(port):
 
 
 def scan_port(target_ip, port):
-    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    sock.settimeout(3)
-    result = sock.connect_ex((target_ip, port))
-    sock.close()
-    return result
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.settimeout(3)
+        result = sock.connect_ex((target_ip, port))
+        return result
 
 
 def print_summary(
