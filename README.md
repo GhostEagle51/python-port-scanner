@@ -83,7 +83,7 @@ The current implementation supports IPv4 and scans ports sequentially.
 - [x] Scan duration measurement
 - [x] Scan summary
 - [x] Function-based code structure
-- [ ] Multithreaded scanning
+- [x] Multithreaded scanning
 - [ ] Report export
 - [ ] Banner grabbing
 - [ ] Automated testing

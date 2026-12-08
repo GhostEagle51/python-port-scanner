@@ -2,6 +2,7 @@ import socket
 import ipaddress
 import errno
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
 def get_target_ip():
@@ -80,23 +81,31 @@ def main():
     start_time = time.perf_counter()
 
     print(f"Target IP address: {target_ip}")
-    for port in range(start_port, end_port + 1):
-        result = scan_port(target_ip, port)
+    with ThreadPoolExecutor(max_workers=10) as executer:
+        futures = {}
 
-        if result == 0:
-            open_ports += 1
-            service_name = get_service_name(port)
-            print(f"Port {port} is open - Service: {service_name}")
+        for port in range(start_port, end_port + 1):
+            tasks = executer.submit(scan_port, target_ip, port)
+            futures[tasks] = port
 
-        elif result in (errno.ECONNREFUSED, 10061):
-            print(f"Port {port} is closed")
-            closed_ports += 1
-        elif result in (errno.ETIMEDOUT, 10060):
-            print(f"Port {port} timed out")
-            timed_out_ports += 1
-        else:
-            print(f"Port {port} - Unknown error occurred: {result}")
-            unknown_error_ports += 1
+        for future in as_completed(futures):
+            port = futures[future]
+            result = future.result()
+
+            if result == 0:
+                open_ports += 1
+                service_name = get_service_name(port)
+                print(f"Port {port} is open - Service: {service_name}")
+
+            elif result in (errno.ECONNREFUSED, 10061):
+                print(f"Port {port} is closed")
+                closed_ports += 1
+            elif result in (errno.ETIMEDOUT, 10060):
+                print(f"Port {port} timed out")
+                timed_out_ports += 1
+            else:
+                print(f"Port {port} - Unknown error occurred: {result}")
+                unknown_error_ports += 1
 
     end_time = time.perf_counter()
     total_time = end_time - start_time
