@@ -69,6 +69,18 @@ def print_summary(
     print(f"Unknown error ports: {unknown_error_ports}")
 
 
+def export_report(target_ip, scan_results, scan_summary):
+    with open("scan_report.txt", "w", encoding="utf-8") as file:
+        file.write("PORT SCAN REPORT\n\n")
+        file.write(f"Target IP : {target_ip}\n\n")
+
+        for scan_result in scan_results:
+            file.write(f"{scan_result}\n")
+        file.write("\nSCAN SUMMARY\n\n")
+        for key, value in scan_summary.items():
+            file.write(f"{key}: {value}\n")
+
+
 def main():
     open_ports = 0
     closed_ports = 0
@@ -79,6 +91,8 @@ def main():
     total_ports = end_port - start_port + 1
 
     start_time = time.perf_counter()
+
+    scan_results = []
 
     print(f"Target IP address: {target_ip}")
     with ThreadPoolExecutor(max_workers=10) as executer:
@@ -95,20 +109,30 @@ def main():
             if result == 0:
                 open_ports += 1
                 service_name = get_service_name(port)
-                print(f"Port {port} is open - Service: {service_name}")
+                message = f"Port {port} is open - Service: {service_name}"
 
             elif result in (errno.ECONNREFUSED, 10061):
-                print(f"Port {port} is closed")
+                message = f"Port {port} is closed"
                 closed_ports += 1
             elif result in (errno.ETIMEDOUT, 10060):
-                print(f"Port {port} timed out")
+                message = f"Port {port} timed out"
                 timed_out_ports += 1
             else:
-                print(f"Port {port} - Unknown error occurred: {result}")
+                message = f"Port {port} - Unknown error occurred: {result}"
                 unknown_error_ports += 1
+            print(message)
+            scan_results.append(message)
 
     end_time = time.perf_counter()
     total_time = end_time - start_time
+    scan_summary = {
+        "Total ports": total_ports,
+        "Open ports": open_ports,
+        "Closed ports": closed_ports,
+        "Time out ports": timed_out_ports,
+        "Unknown error ports ": unknown_error_ports,
+        "Total time ": f"{total_time:.2f} seconds",
+    }
 
     print_summary(
         total_ports,
@@ -118,6 +142,7 @@ def main():
         timed_out_ports,
         unknown_error_ports,
     )
+    export_report(target_ip, scan_results, scan_summary)
 
 
 if __name__ == "__main__":

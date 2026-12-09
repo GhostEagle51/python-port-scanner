@@ -19,6 +19,8 @@ Currently under active development.
 - No external dependencies
 - Detailed scan summary with port statistics
 - Modular and reusable function-based architecture
+- TXT report export with detailed scan results
+- Scan statistics included in exported reports
 
 ## Technologies
 
@@ -84,7 +86,9 @@ The current implementation supports IPv4 and scans ports sequentially.
 - [x] Scan summary
 - [x] Function-based code structure
 - [x] Multithreaded scanning
-- [ ] Report export
+- [x] TXT report export
+- [ ] File error handling
+- [ ] JSON report export
 - [ ] Banner grabbing
 - [ ] Automated testing
 
